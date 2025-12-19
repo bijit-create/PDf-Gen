@@ -1,0 +1,5 @@
+{
+  "name": "Lesson summary generator tool",
+  "description": "This tool generates the lesson summary for the uploaded PDF. ",
+  "requestFramePermissions": []
+}

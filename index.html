@@ -1,0 +1,109 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI PDF Summary Generator</title>
+    <link rel="stylesheet" href="index.css" />
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.run/@google/genai",
+    "safevalues/dom": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/dom/index.js",
+    "safevalues": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/index.js",
+    "markdown-it": "https://esm.sh/markdown-it@^14.1.0",
+    "safevalues/": "https://aistudiocdn.com/safevalues@^1.2.0/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <header class="app-header">
+      <h1><i class="fa-solid fa-file-pdf"></i> AI PDF Summary Generator</h1>
+    </header>
+    <main class="container">
+      <div class="controls-panel" role="region" aria-labelledby="controls-heading">
+        <h2 id="controls-heading">Summary Configuration</h2>
+        <div class="form-group">
+          <label for="grade-select">Grade Level</label>
+          <select id="grade-select" aria-label="Select Grade Level">
+            <!-- Options will be populated by JS -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="subject-select">Subject</label>
+          <select id="subject-select" aria-label="Select Subject">
+            <option value="Math">Math</option>
+            <option value="Science">Science</option>
+            <option value="EVS">EVS</option>
+            <option value="History">History</option>
+            <option value="English">English</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="description-input">Custom Focus / Description</label>
+          <textarea id="description-input" rows="3" placeholder="e.g., Focus on key formulas, emphasize historical dates, or use simple language for beginners." aria-label="Additional instructions for the summary"></textarea>
+          <small>Tell the AI what to prioritize in the summary.</small>
+        </div>
+        <fieldset>
+            <legend>Context</legend>
+            <div class="form-group">
+              <label for="country-select">Country</label>
+              <select id="country-select" aria-label="Select Country">
+                <option value="India">India</option>
+                <option value="USA">United States</option>
+                <option value="UK">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="pdf-upload">PDF Document (Source)</label>
+                <input type="file" id="pdf-upload" accept="application/pdf" aria-label="Upload a PDF for context"/>
+                <small>The summary will be generated based on this file.</small>
+            </div>
+        </fieldset>
+        
+        <button id="generate-btn">
+            <span class="btn-text">Generate Summary</span>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </button>
+      </div>
+      <div class="results-panel" role="region" aria-labelledby="results-heading">
+        <div id="loader" class="loader" role="status" aria-live="polite" style="display: none;">
+          <div class="spinner"></div>
+          <p>Analyzing PDF and generating 2-page summary...</p>
+          <p id="loading-status" class="loading-status"></p>
+        </div>
+        <div id="placeholder" class="placeholder">
+          <i class="fa-regular fa-file-lines"></i>
+          <h2 id="results-heading">Your summary will appear here!</h2>
+          <p>Upload a PDF and click "Generate Summary" to begin.</p>
+        </div>
+        <div id="lesson-preview-container" class="lesson-preview-container" style="display: none;">
+          <div class="preview-controls">
+            <h3 id="live-preview-heading">Preview (Click text to edit)</h3>
+            <div class="action-buttons">
+                <button id="download-pdf-btn" class="primary-btn" style="background-color: #ef4444;">
+                    <i class="fa-solid fa-file-pdf"></i> Download PDF
+                </button>
+                <button id="download-html-btn" class="secondary-btn">
+                  <i class="fa-solid fa-code"></i> Download HTML
+                </button>
+            </div>
+          </div>
+          <iframe id="preview-frame" title="Summary Preview" class="preview-frame" sandbox="allow-scripts allow-same-origin allow-modals allow-popups allow-forms"></iframe>
+        </div>
+        <div id="error-message" class="error-message" role="alert" style="display: none;"></div>
+      </div>
+    </main>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
